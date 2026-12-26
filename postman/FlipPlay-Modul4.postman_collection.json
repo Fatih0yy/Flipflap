@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "FlipPlay Modul 4 API",
+    "description": "Pengujian CRUD media dan koleksi pengguna. Base URL default: http://127.0.0.1:8000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "mediaId",
+      "value": "1"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Media CRUD & Search",
+      "item": [
+        {
+          "name": "List media",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/media"
+          }
+        },
+        {
+          "name": "Search media",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/media?search=inter"
+          }
+        },
+        {
+          "name": "Create media",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Dune\",\"type\":\"Movie\",\"genre\":\"Sci-Fi\",\"duration\":155}"
+            },
+            "url": "{{baseUrl}}/api/media"
+          }
+        },
+        {
+          "name": "Show media",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/media/{{mediaId}}"
+          }
+        },
+        {
+          "name": "Update media",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"genre\":\"Science Fiction\"}"
+            },
+            "url": "{{baseUrl}}/api/media/{{mediaId}}"
+          }
+        },
+        {
+          "name": "Delete media",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/media/{{mediaId}}"
+          }
+        },
+        {
+          "name": "Validation failure - empty title",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"\",\"type\":\"Movie\",\"genre\":\"Sci-Fi\",\"duration\":100}"
+            },
+            "url": "{{baseUrl}}/api/media"
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Collection",
+      "item": [
+        {
+          "name": "Show user collection",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/{{userId}}/collection"
+          }
+        },
+        {
+          "name": "Attach media to collection",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/api/users/{{userId}}/collection/{{mediaId}}"
+          }
+        },
+        {
+          "name": "Detach media from collection",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/users/{{userId}}/collection/{{mediaId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
